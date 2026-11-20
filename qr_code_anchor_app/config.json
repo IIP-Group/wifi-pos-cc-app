@@ -1,0 +1,8 @@
+{
+  "known_codes": {
+    "A01": ["location_a", 0.0, 0.0, 0.0],
+    "A02": ["location_b", 5.0, 0.0, 0.0],
+    "A03": ["location_c", 0.0, 5.0, 0.0]
+  },
+  "allowed_client_ips": ["192.168.50.101"]
+}

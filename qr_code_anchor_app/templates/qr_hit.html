@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scan recorded</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>Scan recorded</h1>
+
+  <img src="{{ url_for('static', filename='img/cat_anim.gif') }}"
+  alt="Success" style="max-width: 100%; height: auto;">
+
+  <p>Code: <strong>{{ code_id }}</strong></p>
+  <p>Description: {{ desc }}</p>
+  <p>Coordinates: ({{ x }}, {{ y }}, {{ z }})</p>
+  <p>Timestamp (UTC): {{ ts }}</p>
+  <p>Client IP: {{ client_ip }}</p>
+  <p>You can close this page now.</p>
+</body>
+</html>
