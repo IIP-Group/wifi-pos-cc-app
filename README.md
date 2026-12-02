@@ -1,10 +1,6 @@
 # Wi-Fi-based Positioning: A Channel Charting App
 
-Author: Frederik Zumegen <fzumegen@iis.ee.ethz.ch>
-
-Paper: [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX) (link will be added once the preprint is available)
-
-This repository contains the channel charting (CC) pipeline of the paper *Wi-Fi-based Positioning: A Channel Charting App*: semi-supervised training of a positioning function from uplink Wi-Fi CSI and anchor visits logged by scanning QR codes, together with the evaluation, baseline, ablation, and hyperparameter-optimization code. The CC triplet loss implementation in this pipeline is based on the tutorial in https://dichasus.inue.uni-stuttgart.de/tutorials/tutorial/channelcharting/.
+This repository contains the channel charting (CC) pipeline of the paper *Wi-Fi-based Positioning: A Channel Charting App* [1]: semi-supervised training of a positioning function from uplink Wi-Fi CSI and anchor visits logged by scanning QR codes, together with the evaluation, baseline, ablation, and hyperparameter-optimization code. The CC triplet loss implementation in this pipeline is based on the tutorial in https://dichasus.inue.uni-stuttgart.de/tutorials/tutorial/channelcharting/.
 
 ## Files
 
@@ -36,7 +32,9 @@ All scripts read their inputs from a data directory `<data_path>` with the follo
     └── hallway_map_calibration.json                    # floor plan pixel <-> meter calibration points
 ```
 
-The above filenames belong to the measured dataset introduced in the paper. The data itself can be obtained from the [CAEZ website](https://caez.ee.ethz.ch), where the `.npz` file is listed under "Preprocessed CSI Features".
+The above filenames belong to the measured dataset introduced in the paper. The data itself can be obtained from the [CAEZ website](https://caez.ee.ethz.ch), where the dataset is named **CAEZ-WIFI-HALLWAY-PROX** and the `.npz` file is listed under "Preprocessed CSI Features".
+
+The CSI data was recorded with our software-defined, distributed Wi-Fi CSI sniffer testbed [2], whose source code is available at [IIP-Group/wifi_csi_sniffer](https://github.com/IIP-Group/wifi_csi_sniffer).
 
 The `.npz` file can also be rebuilt from the raw data published there, i.e., the uplink CSI per AP (`ap<b>/take1.h5`) and the QR scan log (`*_qr_scans.csv`):
 
@@ -69,3 +67,35 @@ python optuna_study.py --data-path <data_path>   # hyperparameter optimization
 ```
 
 Training parameters can be overridden via command-line flags (e.g., `--epochs`, `--triplets`, `--batch_size`, `--Tc`, `--p`, `--triplet-margin`, `--loss-weight-triplet`, `--loss-weight-anc-mse`, `--no-speed-constraint-inst`, `--no-inbetween-anchor-area-constraint`); see `python main.py --help`.
+
+## Citation
+
+If you use our code, or parts of it, you must cite the following reference:
+
+```bibtex
+@misc{zumegen2026wifi,
+  author        = {Zumegen, Frederik and {\"O}zdemir, Fatih and Tirkkonen, Olav and Studer, Christoph},
+  title         = {{Wi-Fi}-based Positioning: A Channel Charting App},
+  year          = {2026},
+  month         = {XXX},
+  journal       = {arXiv:XXXX.XXXXX}
+}
+```
+
+If you use our CAEZ-WIFI datasets, or parts of them, you must cite the following reference:
+
+```bibtex
+@inproceedings{zumegen2024software,
+  author    = {Zumegen, Frederik and Studer, Christoph},
+  title     = {A Software-Defined and Distributed {Wi-Fi} Channel-State Information Acquisition Testbed},
+  booktitle = {Proc. Asilomar Conf. Signals, Syst., Comput.},
+  month     = oct,
+  year      = {2024}
+}
+```
+
+## References
+
+[1] F. Zumegen, F. Özdemir, O. Tirkkonen, and C. Studer, "Wi-Fi-based Positioning: A Channel Charting App," [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX), 2026.
+
+[2] F. Zumegen and C. Studer, "A Software-Defined and Distributed Wi-Fi Channel-State Information Acquisition Testbed," Proc. Asilomar Conf. Signals, Syst., Comput., Oct. 2024. Source code: [IIP-Group/wifi_csi_sniffer](https://github.com/IIP-Group/wifi_csi_sniffer).
