@@ -1,6 +1,6 @@
 # Wi-Fi-based Positioning: A Channel Charting App
 
-This repository contains the channel charting (CC) pipeline of the paper *Wi-Fi-based Positioning: A Channel Charting App* [1]: semi-supervised training of a positioning function from uplink Wi-Fi CSI and anchor visits logged by scanning QR codes, together with the evaluation, baseline, ablation, and hyperparameter-optimization code. The CC triplet loss implementation in this pipeline is based on the tutorial in https://dichasus.inue.uni-stuttgart.de/tutorials/tutorial/channelcharting/.
+This repository contains the channel charting (CC) pipeline of the paper *Wi-Fi-Based Positioning: A Channel Charting App* [1]: semi-supervised training of a positioning function from uplink Wi-Fi CSI and anchor visits logged by scanning QR codes, together with the evaluation, baseline, ablation, and hyperparameter-optimization code. The CC triplet loss implementation in this pipeline is based on the tutorial in https://dichasus.inue.uni-stuttgart.de/tutorials/tutorial/channelcharting/.
 
 ## Files
 
@@ -75,10 +75,10 @@ If you use our code, or parts of it, you must cite the following reference:
 ```bibtex
 @misc{zumegen2026wifi,
   author        = {Zumegen, Frederik and {\"O}zdemir, Fatih and Tirkkonen, Olav and Studer, Christoph},
-  title         = {{Wi-Fi}-based Positioning: A Channel Charting App},
+  title         = {{Wi-Fi}-Based Positioning: A Channel Charting App},
   year          = {2026},
-  month         = {XXX},
-  journal       = {arXiv:XXXX.XXXXX}
+  month         = {12},
+  journal       = {arXiv:2612.03925}
 }
 ```
 
@@ -96,6 +96,6 @@ If you use our CAEZ-WIFI datasets, or parts of them, you must cite the following
 
 ## References
 
-[1] F. Zumegen, F. Özdemir, O. Tirkkonen, and C. Studer, "Wi-Fi-based Positioning: A Channel Charting App," [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX), 2026.
+[1] F. Zumegen, F. Özdemir, O. Tirkkonen, and C. Studer, "Wi-Fi-Based Positioning: A Channel Charting App," [arXiv:2612.03925](http://arxiv.org/abs/2612.03925), Dec. 2026.
 
 [2] F. Zumegen and C. Studer, "A Software-Defined and Distributed Wi-Fi Channel-State Information Acquisition Testbed," Proc. Asilomar Conf. Signals, Syst., Comput., Oct. 2024. Source code: [IIP-Group/wifi_csi_sniffer](https://github.com/IIP-Group/wifi_csi_sniffer).
